@@ -7,6 +7,8 @@ import { devUser } from '../credentials.js'
 import { MediaCollection } from './collections/Media/index.js'
 import { PostsCollection, postsSlug } from './collections/Posts/index.js'
 import { MenuGlobal } from './globals/Menu/index.js'
+import { FeatureA } from './lexical-features/feature-a.server.js'
+import { FeatureBDependingOnA } from './lexical-features/feature-b.server.js'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,7 +21,9 @@ export default buildConfigWithDefaults({
       baseDir: path.resolve(dirname),
     },
   },
-  editor: lexicalEditor({}),
+  editor: lexicalEditor({
+    features: [FeatureA(), FeatureBDependingOnA()],
+  }),
   globals: [
     // ...add more globals here
     MenuGlobal,
